@@ -16,6 +16,11 @@
 			path = BucketList;
 			sourceTree = "<group>";
 		};
+		F16317F12F2A1A3F006E71E5 /* Techniques */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Techniques;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -32,6 +37,7 @@
 		F16317DA2F2A13FA006E71E5 = {
 			isa = PBXGroup;
 			children = (
+				F16317F12F2A1A3F006E71E5 /* Techniques */,
 				F16317E52F2A13FA006E71E5 /* BucketList */,
 				F16317E42F2A13FA006E71E5 /* Products */,
 			);
@@ -62,6 +68,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				F16317E52F2A13FA006E71E5 /* BucketList */,
+				F16317F12F2A1A3F006E71E5 /* Techniques */,
 			);
 			name = BucketList;
 			packageProductDependencies = (
