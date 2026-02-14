@@ -9,6 +9,13 @@ import MapKit
 import SwiftUI
 
 struct MapKitDemo: View {
+    @State private var position = MapCameraPosition.region(
+        MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: 51.507222, longitude: -0.1275),
+            span: MKCoordinateSpan(latitudeDelta: 1, longitudeDelta: 1)
+        )
+    )
+    
     var body: some View {
         /*
         Map()
@@ -21,6 +28,7 @@ struct MapKitDemo: View {
         Map(interactionModes: []) // Disabl all interaction
         */
         
+        /*
         let position = MapCameraPosition.region(
             MKCoordinateRegion(
                 center: CLLocationCoordinate2D( // Center coordinate
@@ -35,6 +43,44 @@ struct MapKitDemo: View {
         )
         
         Map(initialPosition: position) // Sets starting camera location (but doesn't track)
+         */
+        
+        // Using @State to
+        // 1. Change the camera programmatically
+        // 2. Track where the user moves it
+        
+        VStack {
+            Map(position: $position)
+                .onMapCameraChange(frequency: .onEnd) { context in
+                    // Context: contains information about:
+                    // - The visible region
+                    // - The camera
+                    // - Whether movement is ongoing or finished
+                    print(context.region)
+                }
+            
+            HStack(spacing: 50) {
+                Button("Paris") {
+                    withAnimation {
+                        position = MapCameraPosition.region(
+                            MKCoordinateRegion(
+                                center: CLLocationCoordinate2D(latitude: 48.8566, longitude: 2.3522),
+                                span: MKCoordinateSpan(latitudeDelta: 1, longitudeDelta: 1)
+                            )
+                        )
+                    }
+                }
+                
+                Button("Tokyo") {
+                    position = MapCameraPosition.region(
+                        MKCoordinateRegion(
+                            center: CLLocationCoordinate2D(latitude: 35.6897, longitude: 139.6922),
+                            span: MKCoordinateSpan(latitudeDelta: 1, longitudeDelta: 1)
+                        )
+                    )
+                }
+            }
+        }
     }
 }
 
