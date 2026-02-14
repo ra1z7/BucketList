@@ -16,10 +16,25 @@ struct MapKitDemo: View {
             .mapStyle(.imagery) // Satellite view
             .mapStyle(.hybrid) // Satellite with place names
             .mapStyle(.hybrid(elevation: .realistic)) // 3D Satellite view
+        
+        Map(interactionModes: .zoom) // User can only zoom
+        Map(interactionModes: []) // Disabl all interaction
         */
         
-        // Map(interactionModes: .zoom) // User can only zoom
-        Map(interactionModes: []) // Disabl all interaction
+        let position = MapCameraPosition.region(
+            MKCoordinateRegion(
+                center: CLLocationCoordinate2D( // Center coordinate
+                    latitude: 28.395056,
+                    longitude: 84.127804
+                ),
+                span: MKCoordinateSpan( // How much area around it is visible
+                    latitudeDelta: 7,
+                    longitudeDelta: 7
+                )
+            )
+        )
+        
+        Map(initialPosition: position) // Sets starting camera location (but doesn't track)
     }
 }
 
