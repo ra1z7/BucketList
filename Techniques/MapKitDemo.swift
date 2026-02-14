@@ -9,14 +9,44 @@ import MapKit
 import SwiftUI
 
 struct MapKitDemo: View {
+    /*
     @State private var position = MapCameraPosition.region(
         MKCoordinateRegion(
             center: CLLocationCoordinate2D(latitude: 51.507222, longitude: -0.1275),
             span: MKCoordinateSpan(latitudeDelta: 1, longitudeDelta: 1)
         )
     )
+     */
+    
+    struct Location: Identifiable {
+        let id = UUID()
+        let name: String
+        let coordinate: CLLocationCoordinate2D
+    }
+    
+    let locations = [
+        Location(name: "Buckingham Palace", coordinate: CLLocationCoordinate2D(latitude: 51.501, longitude: -0.141)),
+        Location(name: "Tower of London", coordinate: CLLocationCoordinate2D(latitude: 51.508, longitude: -0.076))
+    ]
     
     var body: some View {
+        Map {
+            ForEach(locations) { location in
+                // Marker(location.name, coordinate: location.coordinate) // System red pin marker, for custom appearance, use Annotations:
+                
+                Annotation(location.name, coordinate: location.coordinate) {
+                    // Lets you use any SwiftUI view
+                    Text(location.name)
+                        .font(.caption)
+                        .padding(10)
+                        .background(.blue.gradient)
+                        .foregroundStyle(.white)
+                        .clipShape(.capsule)
+                }
+                .annotationTitles(.hidden)
+            }
+        }
+        
         /*
         Map()
         // .mapStyle() Changes appearance
@@ -49,6 +79,7 @@ struct MapKitDemo: View {
         // 1. Change the camera programmatically
         // 2. Track where the user moves it
         
+        /*
         VStack {
             Map(position: $position)
                 .onMapCameraChange(frequency: .onEnd) { context in
@@ -81,6 +112,7 @@ struct MapKitDemo: View {
                 }
             }
         }
+         */
     }
 }
 
