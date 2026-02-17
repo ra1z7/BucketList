@@ -25,4 +25,12 @@ struct Location: Equatable, Identifiable {
         lhs.id == rhs.id
         // Since every Location has a unique id (UUID), if the IDs match, the locations must be the same. The result: You save the CPU from doing unnecessary comparisons, which keeps your app snappy as your list of locations grows.
     }
+
+// By wrapping your example like this:
+#if DEBUG
+    static let example = Location(id: UUID(), name: "Buckingham Palace", description: "Lit by over 40,000 lightbulbs.", latitude: 51.501, longitude: -0.141)
+#endif
+// You ensure that this "fake" data is completely stripped out of the final app, saving a tiny bit of space and keeping your production code clean of "test" data.
+    
+    // Adding static let example is a "quality of life" improvement for developers. Why? When you are building your UI, you don't want to have to run the whole app and "drop a pin" just to see if your red star looks good. You can now just use Location.example in your SwiftUI Previews.
 }
