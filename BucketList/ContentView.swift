@@ -21,7 +21,15 @@ struct ContentView: View {
         MapReader { proxy in
             Map(initialPosition: startPosition) {
                 ForEach(locations) { location in
-                    Marker(location.name, coordinate: CLLocationCoordinate2D(latitude: location.latitude, longitude: location.longitude))
+                    // Think of a Marker as a standard map pin provided by Apple. It's easy, but rigid. An Annotation is a "blank canvas." It lets you put any SwiftUI view (circles, images, buttons) at a specific coordinate.
+                    Annotation(location.name, coordinate: CLLocationCoordinate2D(latitude: location.latitude, longitude: location.longitude)) {
+                        Image(systemName: "heart.circle")
+                            .resizable()
+                            .frame(width: 44, height: 44) // In iOS, 44 points is the recommended minimum size for a "tap target" to ensure users can easily hit it with their thumb.
+                            .background(.white)
+                            .foregroundStyle(.red)
+                            .clipShape(.circle)
+                    }
                 }
             }
             .onTapGesture { screenPosition in
