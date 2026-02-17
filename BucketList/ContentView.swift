@@ -5,17 +5,33 @@
 //  Created by Purnaman Rai (College) on 28/01/2026.
 //
 
+import MapKit
 import SwiftUI
 
 struct ContentView: View {
+    let startPosition = MapCameraPosition.region(
+        MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: 28.3949, longitude: 84.1240),
+            span: MKCoordinateSpan.init(latitudeDelta: 10, longitudeDelta: 10)
+        )
+    )
+    @State private var locations = [Location]()
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        MapReader { proxy in
+            Map(initialPosition: startPosition) {
+                ForEach(locations) { location in
+                    Marker(location.name, coordinate: CLLocationCoordinate2D(latitude: location.latitude, longitude: location.longitude))
+                }
+            }
+            .onTapGesture { screenPosition in
+                if let mapCoordinate = proxy.convert(screenPosition, from: .local) {
+                    let newLocation = Location(id: UUID(), name: "Test New Location", description: "", latitude: mapCoordinate.latitude, longitude: mapCoordinate.longitude)
+                    locations.append(newLocation)
+                }
+            }
+            // Important: SwiftUI developers often overuse tap gestures, which can create accessibility issues—especially for screen reader users. Whenever possible, prefer built-in controls like `Button` instead of custom tap gestures. In this case, a tap gesture is necessary because we need the exact map location the user tapped.
         }
-        .padding()
     }
 }
 
