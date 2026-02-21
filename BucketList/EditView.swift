@@ -39,9 +39,10 @@ struct EditView: View {
                     case .loaded:
                         ForEach(pages, id: \.pageid) { page in
                             VStack {
-                                Text("\(page.title)")
+                                Text(page.title)
                                     .font(.headline)
-                                Text("Description Here")
+                                Text(page.description)
+                                    .font(.callout)
                             }
                         }
                         
@@ -88,7 +89,7 @@ struct EditView: View {
         do {
             let (data, _) = try await URLSession.shared.data(from: url)
             let result = try JSONDecoder().decode(Result.self, from: data)
-            pages = result.query.pages.values.sorted { $0.title < $1.title }
+            pages = result.query.pages.values.sorted() // We can use parameter-less sorted(), cause we made it conform to Comparable
             loadingState = .loaded
         } catch {
             loadingState = .failed
