@@ -15,6 +15,7 @@ struct ContentView: View {
             span: MKCoordinateSpan.init(latitudeDelta: 10, longitudeDelta: 10)
         )
     )
+    
     @State private var locations = [Location]()
     @State private var selectedPlace: Location?
     
@@ -24,16 +25,18 @@ struct ContentView: View {
                 ForEach(locations) { location in
                     // Think of a Marker as a standard map pin provided by Apple. It's easy, but rigid. An Annotation is a "blank canvas." It lets you put any SwiftUI view (circles, images, buttons) at a specific coordinate.
                     Annotation(location.name, coordinate: location.coordinate) {
-                        Image(systemName: "heart.circle")
-                            .resizable()
-                            .frame(width: 44, height: 44) // In iOS, 44 points is the recommended minimum size for a "tap target" to ensure users can easily hit it with their thumb.
-                            .background(.white)
-                            .foregroundStyle(.red)
-                            .clipShape(.circle)
-                            .onLongPressGesture {
-                                selectedPlace = location
-                            }
-                        // Maps are complex views. They already have built-in tap gestures (to select points of interest), drag gestures (to pan), and pinch gestures (to zoom). If you add a custom tap gesture to an annotation, SwiftUI often gets confused about whether you are tapping the map or tapping the pin. A long press is a distinct gesture that avoids fighting with Apple's default map behaviors.
+                        Button { } label: {
+                            Image(systemName: "heart.circle")
+                                .resizable()
+                                .frame(width: 44, height: 44) // In iOS, 44 points is the recommended minimum size for a "tap target" to ensure users can easily hit it with their thumb.
+                                .background(.white)
+                                .foregroundStyle(.red)
+                                .clipShape(.circle)
+                                .onLongPressGesture {
+                                    selectedPlace = location
+                                }
+                            // Maps are complex views. They already have built-in tap gestures (to select points of interest), drag gestures (to pan), and pinch gestures (to zoom). If you add a custom tap gesture to an annotation, SwiftUI often gets confused about whether you are tapping the map or tapping the pin. A long press is a distinct gesture that avoids fighting with Apple's default map behaviors.
+                        }
                     }
                 }
             }
