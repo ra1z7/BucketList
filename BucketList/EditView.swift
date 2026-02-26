@@ -38,7 +38,7 @@ struct EditView: View {
                         
                     case .loaded:
                         ForEach(pages, id: \.pageid) { page in
-                            VStack {
+                            VStack(alignment: .leading) {
                                 Text(page.title)
                                     .font(.headline)
                                 Text(page.description)
