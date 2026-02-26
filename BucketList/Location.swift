@@ -8,7 +8,7 @@
 import Foundation
 import MapKit
 
-struct Location: Equatable, Identifiable {
+struct Location: Codable, Equatable, Identifiable {
     var id: UUID
     var name: String
     var description: String
