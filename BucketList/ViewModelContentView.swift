@@ -7,12 +7,14 @@
 
 import CoreLocation
 import Foundation
+import LocalAuthentication
 
 extension ContentView {
     @Observable
     class ViewModel {
         private(set) var locations: [Location]
         var selectedPlace: Location?
+        var isUnlocked = false
         
         let pathToSave = URL.documentsDirectory.appending(path: "SavedPlaces")
         
@@ -46,6 +48,33 @@ extension ContentView {
             if let index = locations.firstIndex(of: selectedPlace) {
                 locations[index] = newLocation
                 savePermanently()
+            }
+        }
+        
+        func authenticate() {
+            let context = LAContext()
+            var error: NSError?
+            
+            if context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error) {
+                let reason = "Please authenticate yourself to unlock your places."
+                
+                context.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, localizedReason: reason) { success, authenticationError in
+                    DispatchQueue.main.async {
+                        if success {
+                            self.isUnlocked = true
+                        }
+                    }
+                    
+                    /*
+                     Imagine a Restaurant:
+                     - The Waiter (Main Thread): Talks to customers, takes orders, and clears tables. He must stay fast and available.
+                     - The Chef (Background Thread): Stays in the kitchen and cooks the meal (the "heavy" work).
+
+                     If the Chef finishes the steak, he doesn't just walk out and smash it onto the customer's table. He puts it on the "Dispatch" window and rings a bell. The Waiter then picks it up and presents it to the customer.
+
+                     DispatchQueue.main.async is that bell. It tells the "Waiter" (the UI) that the "Meal" (the authentication result) is ready to be served.
+                     */
+                }
             }
         }
     }
