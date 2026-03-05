@@ -8,13 +8,33 @@
 import CoreLocation
 import Foundation
 import LocalAuthentication
+import MapKit
+import SwiftUI
 
 extension ContentView {
+    enum MapStyleSelection: String, CaseIterable, Identifiable {
+        case standard = "Standard"
+        case satellite = "Satellite"
+        
+        var id: String { self.rawValue }
+        var mapStyle: MapStyle {
+            self == Self.standard ? MapStyle.standard : MapStyle.hybrid
+        }
+    }
+    
     @Observable
     class ViewModel {
         private(set) var locations: [Location]
         var selectedPlace: Location?
-        var isUnlocked = false
+        var isUnlocked = true
+        var selectedStyle = MapStyleSelection.standard
+        
+        var mapCameraPosition = MapCameraPosition.region(
+            MKCoordinateRegion(
+                center: CLLocationCoordinate2D(latitude: 28.3949, longitude: 84.1240),
+                span: MKCoordinateSpan.init(latitudeDelta: 10, longitudeDelta: 10)
+            )
+        )
         
         let pathToSave = URL.documentsDirectory.appending(path: "SavedPlaces")
         
