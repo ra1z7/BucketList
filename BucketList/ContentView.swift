@@ -83,6 +83,11 @@ struct ContentView: View {
                 Button("Unlock", action: viewModel.authenticate)
                     .buttonStyle(.borderedProminent)
             }
+            .alert(viewModel.authenticationErrorTitle, isPresented: $viewModel.isShowingAuthenticationError) {
+                Button("Okay", role: .cancel) { }
+            } message: {
+                Text(viewModel.authenticationErrorMessage)
+            }
         }
     }
 }

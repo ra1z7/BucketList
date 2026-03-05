@@ -26,8 +26,12 @@ extension ContentView {
     class ViewModel {
         private(set) var locations: [Location]
         var selectedPlace: Location?
-        var isUnlocked = true
+        var isUnlocked = false
         var selectedStyle = MapStyleSelection.standard
+        
+        var isShowingAuthenticationError = false
+        var authenticationErrorTitle = ""
+        var authenticationErrorMessage = ""
         
         var mapCameraPosition = MapCameraPosition.region(
             MKCoordinateRegion(
@@ -95,6 +99,10 @@ extension ContentView {
                      DispatchQueue.main.async is that bell. It tells the "Waiter" (the UI) that the "Meal" (the authentication result) is ready to be served.
                      */
                 }
+            } else {
+                isShowingAuthenticationError = true
+                authenticationErrorTitle = "Biometrics Unavailable"
+                authenticationErrorMessage = "Touch ID or Face ID is not available on this device."
             }
         }
     }
