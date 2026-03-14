@@ -38,9 +38,15 @@ struct EditView: View {
             }
             .navigationTitle("Edit Place Details")
             .toolbar {
-                Button("Save") {
-                    onSave(viewModel.buildUpdatedLocation())
-                    dismiss()
+                if viewModel.userEditedLocation {
+                    Button("Save") {
+                        onSave(viewModel.buildUpdatedLocation())
+                        dismiss()
+                    }
+                } else {
+                    Button("Cancel", role: .cancel) {
+                        dismiss()
+                    }
                 }
             }
             .task {

@@ -22,6 +22,10 @@ extension EditView {
 
         // We hold a reference to the original location so we can copy its coordinates when building the Wikipedia URL, and so we can produce a correctly updated Location on save.
         private let location: Location
+        
+        var userEditedLocation: Bool {
+            location.name != name || location.description != description
+        }
 
         init(location: Location) {
             self.location = location
